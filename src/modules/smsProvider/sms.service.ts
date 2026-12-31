@@ -1,6 +1,6 @@
 import https from "https";
-import AppError from "../../helpers/AppError";
-import { prisma } from "../../utils/prisma";
+import AppError from "../../shared/errors/AppError";
+import { prisma } from "../../database/prisma";
 
 const generateOtp = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();

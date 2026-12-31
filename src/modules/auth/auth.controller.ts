@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import { sendResponse } from "../../utils/sendResponse";
+import { sendResponse } from "../../shared/utils/sendResponse";
 import httpStatus from "http-status-codes";
-import { catchAsync } from "../../utils/catchAsync";
+import { catchAsync } from "../../shared/utils/catchAsync";
 import { otpService } from "./otp.service";
 import { AuthService } from "./auth.service";
 import { FirebaseAuthService } from "./firebaseAuth.service";

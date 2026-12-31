@@ -1,5 +1,5 @@
-import { prisma } from "../../utils/prisma";
-import AppError from "../../helpers/AppError";
+import { prisma } from "../../database/prisma";
+import AppError from "../../shared/errors/AppError";
 
 export const createZiinaPayment = async (bookingId: string, userId: string) => {
   const apiKey = process.env.ZIINA_API_KEY;
@@ -108,7 +108,7 @@ export const getZiinaPaymentStatus = async (
 
   const businessStatus = mapStatus(data.status);
 
-  // 4️⃣ Transaction (Atomic Update)
+  // 4Ã¯Â¸ÂÃ¢Æ’Â£ Transaction (Atomic Update)
   return prisma.$transaction(async (tx) => {
     const updatedPayment = await tx.payment.update({
       where: { paymentId },

@@ -1,4 +1,4 @@
-import { prisma } from "../../utils/prisma";
+import { prisma } from "../../database/prisma";
 
 const createPromoCode = async (data: any) => {
   const result = await prisma.promoCode.create({

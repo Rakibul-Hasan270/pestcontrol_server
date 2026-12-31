@@ -5,8 +5,8 @@ import {
   paymentHistory,
   paymentStatus,
 } from "./payment.controller";
-import { auth } from "../../middlewares/authMiddleware";
-import { validateRequest } from "../../middlewares/validateRequest";
+import { auth } from "../../shared/middlewares/authMiddleware";
+import { validateRequest } from "../../shared/middlewares/validateRequest";
 import { createZiinaPaymentSchema } from "./payment.validation";
 
 const router = Router();

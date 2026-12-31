@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { AuthController, reSendOtpHandler, sendOtpHandler, verifyOtpHandler } from "./auth.controller";
-import { auth } from "../../middlewares/authMiddleware";
-import { validateRequest } from "../../middlewares/validateRequest";
+import { auth } from "../../shared/middlewares/authMiddleware";
+import { validateRequest } from "../../shared/middlewares/validateRequest";
 import {
   FirebaseIdTokenSchema,
   PhoneLinkRequestSchema,

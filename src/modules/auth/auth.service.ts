@@ -1,5 +1,5 @@
-import { prisma } from "../../utils/prisma";
-import AppError from "../../helpers/AppError";
+import { prisma } from "../../database/prisma";
+import AppError from "../../shared/errors/AppError";
 
 const updateProfile = async (
   userId: string,

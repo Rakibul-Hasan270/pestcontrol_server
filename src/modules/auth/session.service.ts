@@ -1,8 +1,8 @@
 import { Prisma } from "@prisma/client";
 import jwt from "jsonwebtoken";
 import { envVars } from "../../config/env";
-import AppError from "../../helpers/AppError";
-import { prisma } from "../../utils/prisma";
+import AppError from "../../shared/errors/AppError";
+import { prisma } from "../../database/prisma";
 
 export const sessionUserSelect = {
   id: true,

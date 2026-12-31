@@ -1,7 +1,7 @@
 import { createHash, randomInt, timingSafeEqual } from "crypto";
-import { sendWhatsappViaMYRC } from "../../utils/otpFunction";
-import { prisma } from "../../utils/prisma";
-import AppError from "../../helpers/AppError";
+import { sendWhatsappViaMYRC } from "../../shared/utils/otpFunction";
+import { prisma } from "../../database/prisma";
+import AppError from "../../shared/errors/AppError";
 import {
   getOrCreatePhoneUser,
   issueAppToken,
@@ -31,7 +31,7 @@ const createAndSendOTP = async (phone: string) => {
   // OTP valid for 30 seconds
   const expiresAt = new Date(Date.now() + 30 * 1000);
 
-  // ❌ Invalidate previous active OTPs
+  // Ã¢ÂÅ’ Invalidate previous active OTPs
   await prisma.oTPLog.updateMany({
     where: {
       phone,

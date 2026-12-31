@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { PropertyItemsController } from "./propertyItems.controller";
-import { auth } from "../../middlewares/authMiddleware";
+import { auth } from "../../shared/middlewares/authMiddleware";
 
 const router = Router();
 

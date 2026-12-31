@@ -1,9 +1,9 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { envVars } from "../../config/env";
-import AppError from "../../helpers/AppError";
+import AppError from "../../shared/errors/AppError";
 import { generateDateRange } from "./generateDateRange";
-import { prisma } from "../../utils/prisma";
+import { prisma } from "../../database/prisma";
 
 const createDateTime = async (startDate: string, endDate: string, timeSlots: string[]) => {
   const dates = generateDateRange(startDate, endDate);
@@ -23,9 +23,9 @@ const createDateTime = async (startDate: string, endDate: string, timeSlots: str
 
 const getAllDateTime = async () => {
   const today = new Date();
-  const todayStr = today.toISOString().split("T")[0]!; // ✅ non-null assertion
+  const todayStr = today.toISOString().split("T")[0]!; // Ã¢Å“â€¦ non-null assertion
 
-  // 1️⃣ Delete all past dates
+  // 1Ã¯Â¸ÂÃ¢Æ’Â£ Delete all past dates
   await prisma.dateTime.deleteMany({
     where: {
       date: {
@@ -34,7 +34,7 @@ const getAllDateTime = async () => {
     },
   });
 
-  // 2️⃣ Get remaining dates serially
+  // 2Ã¯Â¸ÂÃ¢Æ’Â£ Get remaining dates serially
   const result = await prisma.dateTime.findMany({
     orderBy: {
       date: "asc",

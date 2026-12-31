@@ -1,8 +1,8 @@
-import { sendWhatsappViaMYRC } from "../../utils/otpFunction";
-import sendEmail from "../../utils/sendMail";
-import { bookingConfirmationTemplate } from "../../utils/sendEmailTemplete";
-import AppError from "../../helpers/AppError";
-import { prisma } from "../../utils/prisma";
+import { sendWhatsappViaMYRC } from "../../shared/utils/otpFunction";
+import sendEmail from "../../shared/utils/sendMail";
+import { bookingConfirmationTemplate } from "../../shared/utils/sendEmailTemplete";
+import AppError from "../../shared/errors/AppError";
+import { prisma } from "../../database/prisma";
 
 const CASH_ON_DELIVERY_FEE = 5;
 
@@ -32,12 +32,12 @@ const CASH_ON_DELIVERY_FEE = 5;
 
 //   try {
 //     const result = await prisma.$transaction(async (tx) => {
-//       // 1️⃣ Create Booking
+//       // 1Ã¯Â¸ÂÃ¢Æ’Â£ Create Booking
 //       const booking = await tx.booking.create({
 //         data: bookingData,
 //       });
 
-//       // 2️⃣ Create Join Entries
+//       // 2Ã¯Â¸ÂÃ¢Æ’Â£ Create Join Entries
 //       if (propertyItemIds && propertyItemIds.length > 0) {
 //         const bookingItemsData = propertyItemIds.map((itemId: string) => ({
 //           bookingId: booking.id,
@@ -49,7 +49,7 @@ const CASH_ON_DELIVERY_FEE = 5;
 //         });
 //       }
 
-//       // 3️⃣ Fetch Full Booking Data
+//       // 3Ã¯Â¸ÂÃ¢Æ’Â£ Fetch Full Booking Data
 //       const fullBooking = await tx.booking.findUnique({
 //         where: { id: booking.id },
 //         include: {
@@ -70,7 +70,7 @@ const CASH_ON_DELIVERY_FEE = 5;
 //     });
 
 //     // ==========================
-//     // 📧 Send Email
+//     // Ã°Å¸â€œÂ§ Send Email
 //     // ==========================
 
 //     const emailTemplate = bookingConfirmationTemplate({
@@ -335,7 +335,7 @@ const getAllMYBooking = async (id: string) => {
     },
   });
 
-  // 🔥 Flatten structure
+  // Ã°Å¸â€Â¥ Flatten structure
   return bookings.map((booking) => ({
     ...booking,
     propertyItems: booking.bookingItems.map((item) => item.propertyItem),

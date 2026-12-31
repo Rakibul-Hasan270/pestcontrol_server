@@ -12,4 +12,4 @@ export function generateDateRange(start: string, end: string) {
   }
 
   return dates;
-}
+};

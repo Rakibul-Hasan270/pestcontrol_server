@@ -5,9 +5,9 @@ import {
   initializeApp,
 } from "firebase-admin/app";
 import { DecodedIdToken, getAuth } from "firebase-admin/auth";
-import AppError from "../../helpers/AppError";
+import AppError from "../../shared/errors/AppError";
 import { envVars } from "../../config/env";
-import { prisma } from "../../utils/prisma";
+import { prisma } from "../../database/prisma";
 import {
   issueAppToken,
   SessionUser,

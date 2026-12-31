@@ -1,4 +1,4 @@
-import { prisma } from "../../utils/prisma";
+import { prisma } from "../../database/prisma";
 
 const createServiceType = async (data: any) => {
   const newService = await prisma.serviceType.create({
@@ -57,7 +57,7 @@ const DeleteServiceType = async (id: string) => {
     where: { serviceTypeId: id },
   });
 
-  // Step 4: এখন ServiceType delete হবে (safe)
+  // Step 4: à¦à¦–à¦¨ ServiceType delete à¦¹à¦¬à§‡ (safe)
   const result = await prisma.serviceType.delete({
     where: { id },
   });

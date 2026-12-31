@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { auth } from "../../middlewares/authMiddleware";
+import { auth } from "../../shared/middlewares/authMiddleware";
 import { PromoCodeController } from "./promoCode.controller";
 
 const router = Router();

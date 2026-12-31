@@ -1,8 +1,8 @@
 // payment.controller.ts
 import { Request, Response } from "express";
 import { createZiinaPayment, getPaymentHistory, getZiinaPaymentStatus } from "./payment.service";
-import { catchAsync } from "../../utils/catchAsync";
-import { sendResponse } from "../../utils/sendResponse";
+import { catchAsync } from "../../shared/utils/catchAsync";
+import { sendResponse } from "../../shared/utils/sendResponse";
 import httpStatus from "http-status-codes";
 
 export const createPayment = catchAsync(async (req: Request, res: Response) => {
@@ -34,4 +34,3 @@ export const paymentHistory = catchAsync(
     });
   },
 );
-

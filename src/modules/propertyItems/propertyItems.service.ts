@@ -1,4 +1,4 @@
-import { prisma } from "../../utils/prisma";
+import { prisma } from "../../database/prisma";
 
 const createPropertyItems = async (data: any) => {
   const newProperty = await prisma.propertyItem.create({
