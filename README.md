@@ -24,6 +24,10 @@ Render supplies `PORT`; the API listens on it. Prisma Client is generated during
 the build. When a schema change needs to be pushed to MongoDB, run
 `npm run prisma:push` from the API repository root with the production
 `DATABASE_URL` set.
+Firebase social login requires `FIREBASE_PROJECT_ID` plus either
+`FIREBASE_SERVICE_ACCOUNT_JSON` or both `FIREBASE_CLIENT_EMAIL` and
+`FIREBASE_PRIVATE_KEY`. Store the Firebase service-account credentials in
+Render Environment Variables; do not add the service-account JSON file to Git.
 Never commit real credentials or service-account JSON files.
 
 For local development, create `.env` from `.env.example`, fill in the required

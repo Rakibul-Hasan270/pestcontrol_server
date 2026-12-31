@@ -1,4 +1,9 @@
-import { applicationDefault, getApps, initializeApp } from "firebase-admin/app";
+import {
+  applicationDefault,
+  cert,
+  getApps,
+  initializeApp,
+} from "firebase-admin/app";
 import { DecodedIdToken, getAuth } from "firebase-admin/auth";
 import AppError from "../../helpers/AppError";
 import { envVars } from "../../config/env";
@@ -22,10 +27,23 @@ const getFirebaseAuth = () => {
     throw new AppError(503, "Firebase authentication is not configured");
   }
 
+  let credential;
+  if (envVars.FIREBASE_SERVICE_ACCOUNT_JSON) {
+    credential = cert(JSON.parse(envVars.FIREBASE_SERVICE_ACCOUNT_JSON));
+  } else if (envVars.FIREBASE_CLIENT_EMAIL && envVars.FIREBASE_PRIVATE_KEY) {
+    credential = cert({
+      projectId: envVars.FIREBASE_PROJECT_ID,
+      clientEmail: envVars.FIREBASE_CLIENT_EMAIL,
+      privateKey: envVars.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
+    });
+  } else {
+    credential = applicationDefault();
+  }
+
   const app =
     getApps().find((registeredApp) => registeredApp.name === "[DEFAULT]") ??
     initializeApp({
-      credential: applicationDefault(),
+      credential,
       projectId: envVars.FIREBASE_PROJECT_ID,
     });
 

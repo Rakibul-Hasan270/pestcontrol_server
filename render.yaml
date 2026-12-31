@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: pestcontrol_server
+    name: pestcontrol-server
     runtime: node
     buildCommand: npm ci && npm run build
     startCommand: npm start
@@ -43,4 +43,16 @@ services:
       - key: PASSWORD
         sync: false
       - key: ZIINA_API_KEY
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: SUPER_ADMIN_PHONE
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
         sync: false

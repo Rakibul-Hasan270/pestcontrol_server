@@ -24,6 +24,9 @@ interface EnvVars {
   PASSWORD:string
   ZIINA_API_KEY:string
   FIREBASE_PROJECT_ID: string;
+  FIREBASE_CLIENT_EMAIL: string;
+  FIREBASE_PRIVATE_KEY: string;
+  FIREBASE_SERVICE_ACCOUNT_JSON: string;
 
 
 }
@@ -80,6 +83,10 @@ const loadEnvVariables = (): EnvVars => {
     PASSWORD: process.env.PASSWORD as string,
     ZIINA_API_KEY: process.env.ZIINA_API_KEY as string,
     FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID || "",
+    FIREBASE_CLIENT_EMAIL: process.env.FIREBASE_CLIENT_EMAIL || "",
+    FIREBASE_PRIVATE_KEY: process.env.FIREBASE_PRIVATE_KEY || "",
+    FIREBASE_SERVICE_ACCOUNT_JSON:
+      process.env.FIREBASE_SERVICE_ACCOUNT_JSON || "",
     
   };
 };
