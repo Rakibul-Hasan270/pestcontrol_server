@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: service-market-api
+    name: pestcontrol_server
     runtime: node
     buildCommand: npm ci && npm run build
     startCommand: npm start
